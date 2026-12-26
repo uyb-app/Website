@@ -51,15 +51,22 @@ ol{padding-left:1.4rem}li{margin:.6rem 0}li span{display:block}
     <div class="schnee-boden"></div>
     </div>
     <h1>God jul!</h1>
-    <p>Appen kommer snart! Titta in igen lite senare.</p>
-    <p class="small" lang="de">Die App kommt gleich. Schau bald noch einmal vorbei.</p>
+    <p>Nedladdningen startar automatiskt på Android.</p>
+    <p class="small" lang="de">Auf Android startet der Download automatisch.</p>
+    <p><a class="store" id="apk" href="fika_0.3.0.apk" download>Ladda ner · Herunterladen</a></p>
   </section>
+  <ol>
+    <li>Öppna den nedladdade filen.<span class="small" lang="de">Die heruntergeladene Datei öffnen.</span></li>
+    <li>Tillåt installation från webbläsaren om telefonen frågar.<span class="small" lang="de">Installation aus dem Browser erlauben, falls das Handy fragt.</span></li>
+    <li>Tryck på Installera.<span class="small" lang="de">Auf „Installieren“ tippen.</span></li>
+  </ol>
 </main>
 <footer>
   © 2026 UYB · <a href="/impressum/">Impressum</a>
 </footer>
 <canvas id="schnee" aria-hidden="true"></canvas>
 <script>
+if (/Android/i.test(navigator.userAgent)) setTimeout(function () { document.getElementById("apk").click(); }, 800);
 // Lichterkette: feste Groesse, Anzahl der Boegen passt sich der Fensterbreite an
 (function(){var k=document.querySelector(".kette"),f=["#e8352b","#ffb92e","#37b35f","#3f8fe8","#b45be0"];
 function bau(){var w=k.clientWidth,n=Math.max(2,Math.round(w/170)),b=w/n,d="M0 6",g="",z=0;

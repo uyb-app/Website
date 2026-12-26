@@ -3,24 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b18">
 <meta name="robots" content="noindex, nofollow">
 <title>Fika – UYB</title>
 <link rel="icon" href="/assets/uyb.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
+<style>
+:root{--bg:#070b18;--fg:#f8f3e6;--muted:#b4bccd;--card:#111a30;--line:#24304c;--accent:#e2703a}
+html{background:#070b18;overflow-x:clip}
+body{min-height:100vh;position:relative;overflow-x:clip;background:radial-gradient(120% 70% at 50% 0,#14213f 0,#0b1226 48%,#070b18 100%) no-repeat}
+header img{background:#f6f3ec;border-radius:22%;padding:6%}
+header,main,footer{position:relative;z-index:2}
+.kette{position:relative;z-index:3}
+/* Scheinwerfer: Kegel von oben, Lichtfleck am Boden */
+.buehne{position:relative}
+.kegel{position:absolute;z-index:-1;left:50%;bottom:22px;width:min(560px,118vw);height:760px;transform:translateX(-50%);pointer-events:none;filter:blur(9px)}
+.kegel::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff3cf66,#ffe9b23d 55%,#ffe3a038);clip-path:polygon(46% 0,54% 0,88% 100%,12% 100%)}
+.schein{position:absolute;z-index:-1;left:50%;top:46%;width:min(460px,110vw);height:460px;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side,#ffe7ae40,#ffe7ae00)}
+ol{padding-left:1.4rem}li{margin:.6rem 0}li span{display:block}
+.hero{padding-top:.5rem}
+
+.hero .unused{position:relative;width:min(300px,72vw);height:auto;background:none;border-radius:0;padding:0;display:block;margin:0 auto}
+.schnee-boden{height:52px;width:min(430px,92vw);margin:-34px 0 0;position:relative;z-index:-1;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#fffaf0 0,#fbeccb 45%,#ffe7ae55 75%,#ffe7ae00)}
+.kette{display:block;width:100%;height:78px;overflow:visible}
+.kette .an{animation:blink 1.8s infinite}
+.kette .g1 .an{animation-delay:-.6s}.kette .g2 .an{animation-delay:-1.2s}
+@keyframes blink{0%,55%{opacity:1}65%,90%{opacity:0}100%{opacity:1}}
+#schnee{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){.kette .an{animation:none}#schnee{display:none}}
+.wordula{position:relative;display:block;width:max-content;margin:0 auto}
+.wordula img{display:block;height:var(--wh);width:auto}
+.wordula .muetze{position:absolute;left:38%;top:-1.5%;width:30%;transform:rotate(8deg)}
+.wordula{--wh:400px}
+</style>
 </head>
 <body>
+<svg class="kette" aria-hidden="true"></svg>
 <header>
   <a class="home" href="/"><img src="/assets/uyb.svg" alt="">UYB</a>
 </header>
 <main>
   <section class="hero">
-    <h1>Dags för fika</h1>
-    <p>Här är det inte klart än. Kom gärna tillbaka lite senare.</p>
-    <p class="small" lang="de">Hier ist noch nichts fertig. Schau gern später noch einmal vorbei.</p>
+    <div class="buehne">
+    <div class="kegel"></div><div class="schein"></div>
+    <span class="wordula"><picture><source srcset="wordula.webp" media="(prefers-reduced-motion:reduce)"><img src="wordula_winken.webp" alt=""></picture></span>
+    <div class="schnee-boden"></div>
+    </div>
+    <h1>God jul!</h1>
+    <p>Appen kommer snart! Titta in igen lite senare.</p>
+    <p class="small" lang="de">Die App kommt gleich. Schau bald noch einmal vorbei.</p>
   </section>
 </main>
 <footer>
   © 2026 UYB · <a href="/impressum/">Impressum</a>
 </footer>
+<canvas id="schnee" aria-hidden="true"></canvas>
+<script>
+// Lichterkette: feste Groesse, Anzahl der Boegen passt sich der Fensterbreite an
+(function(){var k=document.querySelector(".kette"),f=["#e8352b","#ffb92e","#37b35f","#3f8fe8","#b45be0"];
+function bau(){var w=k.clientWidth,n=Math.max(2,Math.round(w/170)),b=w/n,d="M0 6",g="",z=0;
+for(var i=0;i<n;i++){d+=" q"+b/2+" 56 "+b+" 0";for(var j=0;j<4;j++){var t=(j+.5)/4,x=(i+t)*b,y=6+2*t*(1-t)*56,c=f[z%5];
+g+='<g class="g'+z%3+'" transform="translate('+x+" "+y+')"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#24523a"/><path d="M0 5c5 0 7 5 7 9 0 5-4 9-7 12-3-3-7-7-7-12 0-4 2-9 7-9z" fill="'+c+'" opacity=".35"/><g class="an"><circle cy="15" r="19" fill="'+c+'" opacity=".16"/><circle cy="15" r="13" fill="'+c+'" opacity=".22"/><path d="M0 5c5 0 7 5 7 9 0 5-4 9-7 12-3-3-7-7-7-12 0-4 2-9 7-9z" fill="'+c+'"/><ellipse cx="-2.3" cy="12" rx="1.5" ry="3" fill="#fff" opacity=".75"/></g></g>';z++}}
+k.innerHTML='<path d="'+d+'" fill="none" stroke="#2f7a52" stroke-width="3"/>'+g}
+bau();var b0=innerWidth;addEventListener("resize",function(){if(innerWidth!=b0){b0=innerWidth;bau()}})})();
+// Schnee
+(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var c=document.getElementById("schnee"),x=c.getContext("2d"),w,h,f=[],fig=document.querySelector(".wordula");
+function gr(){w=c.width=innerWidth;h=c.height=innerHeight}gr();addEventListener("resize",gr);
+for(var i=0;i<130;i++)f.push({x:Math.random(),y:Math.random(),r:1.5+Math.random()*3,v:.25+Math.random()*.6,p:Math.random()*6});
+var last=0;(function z(t){var n=Math.min(50,t-last)/16;last=t;x.clearRect(0,0,w,h);var q=fig.getBoundingClientRect(),mx=q.left+q.width/2,my=q.bottom;x.fillStyle="#fff";
+f.forEach(function(s){s.y+=s.v*n/h;if(s.y>1.02){s.y=-.02;s.x=Math.random()}var X=s.x*w+Math.sin(t/1400+s.p)*14,Y=s.y*h,b=24+Math.max(0,1-(my-Y)/760)*190;x.globalAlpha=Y<my+14?.42+.55*Math.max(0,Math.min(1,(b+40-Math.abs(X-mx))/80)):.42;x.beginPath();x.arc(X,Y,s.r,0,7);x.fill()});requestAnimationFrame(z)})(0)})();
+</script>
 </body>
 </html>
